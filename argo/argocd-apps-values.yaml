@@ -1,0 +1,21 @@
+# Values for the argo/argocd-apps Helm chart (the root "app of apps")
+#   helm upgrade --install argocd-apps argo/argocd-apps -n argocd -f argo/argocd-apps-values.yaml
+applications:
+  root:
+    namespace: argocd
+    project: default
+    source:
+      repoURL: https://github.com/RyanMeline/argocd-app-of-apps-demo.git
+      targetRevision: main
+      path: apps
+      directory:
+        recurse: true
+        # Only pick up the Application manifests, not the kustomization.yaml files
+        include: '*/application.yaml'
+    destination:
+      server: https://kubernetes.default.svc
+      namespace: argocd
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
