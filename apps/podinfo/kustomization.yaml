@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+helmCharts:
+  - name: podinfo
+    repo: https://stefanprodan.github.io/podinfo
+    version: 6.17.0
+    releaseName: podinfo
+    namespace: podinfo
+    # Don't render the chart's helm test Pods (random names would cause constant diffs)
+    skipTests: true
