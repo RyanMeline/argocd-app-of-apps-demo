@@ -1,0 +1,11 @@
+# Values for the argo/argo-cd Helm chart
+#   helm upgrade --install argocd argo/argo-cd -n argocd --create-namespace -f argo/argo-cd-values.yaml
+configs:
+  cm:
+    # Required for helmCharts: in kustomization.yaml files
+    kustomize.buildOptions: --enable-helm
+    # How often Argo polls Git (default 180s)
+    timeout.reconciliation: 30s
+  params:
+    # Serve the UI over plain HTTP (simpler for local port-forwarding)
+    server.insecure: true
